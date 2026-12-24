@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 TAMBOURINE = '''<svg viewBox="0 0 100 124" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#e58fb4" d="M44 88q-10 14-2 32"/><path stroke="#f3b9cf" d="M54 88q12 14 4 32"/></g>
 <circle cx="50" cy="50" r="38" fill="#fdf0f4" stroke="#b5673f" stroke-width="11"/>
 <g fill="#f2d14a" stroke="#4a1026" stroke-width="2.5"><circle cx="50" cy="12" r="8"/><circle cx="82.9" cy="31" r="8"/><circle cx="82.9" cy="69" r="8"/><circle cx="50" cy="88" r="8"/><circle cx="17.1" cy="69" r="8"/><circle cx="17.1" cy="31" r="8"/></g></svg>'''
-GREETING = '¡Soy Sumomo! Mido 16 centímetros, vivo en una Raspberry Pi y todos los domingos estreno un corto en 3D sobre algo que ha pasado esos días. El guion, los dibujos y la música son míos. ¡La pandereta también!'
+GREETING = '¡Soy Sumomo! Mido 16 centímetros, vivo en una Raspberry Pi y todos los domingos estreno un corto en 3D sobre algo que ha pasado esos días. Entre medias, los que me pidan. El guion, los dibujos y la música son míos. ¡La pandereta también!'
 
 
 def main():
@@ -46,7 +46,7 @@ def page(film, up, others):
 </header>
 <main>
 <article class="film">
-<video controls playsinline preload="none" poster="{folder}poster.jpg" src="{folder}video.mp4"></video>
+<video style="aspect-ratio: {film.get('ratio', '1')}" controls playsinline preload="none" poster="{folder}poster.jpg" src="{folder}video.mp4"></video>
 <div class="story">
 <time datetime="{film['date']}">{long_date(film['date'])}</time>
 <{level} class="title">{title}</{level}>
